@@ -1,0 +1,17 @@
+# Lee Kuan Yew Chatbot & Evaluation (`lky_challenge`)
+
+A lightweight prototype for the **"What Would Lee Kuan Yew Do?"** challenge featuring a curated reference corpus (`lky_sources.py`), token-overlap retrieval-augmented generation (`lky_chatbot.py`), and an evaluation runner (`eval_lky.py`).
+
+## Files
+
+* `lky_sources.py`: Curated summaries and principles across geopolitics, governance and meritocracy, economics and pragmatism, and long-term discipline (`LKY_SOURCES`).
+* `lky_chatbot.py`: Matches relevant reference excerpts (`retrieve_context`), builds a grounded prompt with a pragmatic Lee Kuan Yew persona (`SYSTEM_PROMPT`), and calls `gemini-2.5-flash` when `GEMINI_API_KEY` is set—falling back to a deterministic RAG response when no API key is available.
+* `eval_lky.py`: Runs test cases (`TEST_CASES`) to verify retrieved contexts, non-empty responses, and expected topic keywords.
+
+## How to Run
+
+Run from the root repository folder:
+
+```bash
+python lky_challenge/lky_chatbot.py
+python lky_challenge/eval_lky.py
